@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TODO LIST</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="theme-light">
+    <main class="layout">
+      <!-- სათაური -->
+      <h1 class="app-title">TODO LIST</h1>
+
+      <!-- ზედა პანელი: Search + Filter + Theme -->
+      <section class="top-bar">
+        <div class="top-bar__search">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search note..."
+          />
+          <button
+            type="button"
+            class="search-input__icon"
+            aria-label="Search icon"
+          >
+            <img src="Vector-2.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="top-bar__controls">
+          <!-- Filter dropdown: ALL / Completed / Incomplete -->
+          <div class="filter-select" id="filters">
+            <button
+              type="button"
+              class="filter-select__btn"
+              data-filter="all"
+            >
+              <span class="filter-select__label" id="filterLabel">ALL</span>
+              <span class="filter-select__arrow">▾</span>
+            </button>
+            <div class="filter-select__menu">
+              <button
+                type="button"
+                class="filter-select__item"
+                data-filter="all"
+              >
+                ALL
+              </button>
+              <button
+                type="button"
+                class="filter-select__item"
+                data-filter="active"
+              >
+                INCOMPLETE
+              </button>
+              <button
+                type="button"
+                class="filter-select__item"
+                data-filter="completed"
+              >
+                COMPLETE
+              </button>
+            </div>
+          </div>
+
+          <!-- Theme toggle -->
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle theme"
+            type="button"
+          >
+            <img src="Vector-1.svg" alt="" />
+          </button>
+        </div>
+      </section>
+
+      <!-- შიგთავსი: ცარიელი state ან ნოუთების სია -->
+      <section class="content">
+        <!-- Empty state -->
+        <div class="empty" id="emptyState">
+          <div class="empty__image-wrap">
+            <img
+              src="Detective-check-footprint 1.png"
+              alt="Search illustration"
+              class="empty__image"
+            />
+          </div>
+          <p class="empty__text">Empty...</p>
+        </div>
+
+        <!-- Notes list -->
+        <ul class="notes is-hidden" id="notesList"></ul>
+      </section>
+    </main>
+
+    <!-- Floating + button (ქვედა მარჯვენა კუთხეში) -->
+    <button
+      type="button"
+      class="fab"
+      id="addNoteButton"
+      aria-label="Add note"
+    >
+      +
+    </button>
+
+    <!-- Modal + backdrop -->
+    <div class="backdrop" id="modalBackdrop">
+      <div class="modal" role="dialog" aria-modal="true">
+        <header class="modal__header">
+          <h2 class="modal__title">New Note</h2>
+          <button
+            type="button"
+            class="modal__close"
+            id="modalCloseButton"
+            aria-label="Close"
+          >
+            ✕
+          </button>
+        </header>
+
+        <form id="noteForm" class="modal__form">
+          <label class="field">
+            <span class="field__label">Input your note...</span>
+            <textarea
+              id="noteInput"
+              class="field__textarea"
+              rows="3"
+              required
+            ></textarea>
+          </label>
+
+          <footer class="modal__footer">
+            <button
+              type="button"
+              class="btn btn--ghost"
+              id="modalCancelButton"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn--primary">Apply</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
